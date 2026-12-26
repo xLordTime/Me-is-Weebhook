@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Me is Weebhook</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="brand"><div class="logo">W<span>.</span></div><div>Me is Weebhook<small>Discord Message Studio</small></div></div><div id="account" hidden><span class="online"></span><span id="account-name"></span><button id="logout" class="quiet">Abmelden</button></div></header>
+<main>
+<section id="login" class="login panel">
+<div class="logo big">W<span>.</span></div><h1>Webhook verbinden</h1><p>Verwende deinen Webhook als Absender.</p>
+<form id="login-form"><label>Server-Zugangscode<input id="access-key" type="password" required autocomplete="current-password" placeholder="Zugangscode"></label><label>Discord-Webhook-Link<input id="webhook-url" type="password" required autocomplete="off" placeholder="https://discord.com/api/webhooks/…"></label><button class="primary" type="submit" id="connect">Verbinden</button></form>
+<p class="notice" id="login-status" role="status"></p><small class="muted">Dein Link bleibt ausschließlich in der serverseitigen Sitzung.</small>
+</section>
+<section id="editor" hidden>
+<div class="intro"><div><h1>Neue Nachricht</h1><p>Erstellen, prüfen und direkt an Discord senden.</p></div><button id="reset" class="quiet">Zurücksetzen</button></div>
+<div class="workspace">
+<div class="panel compose"><div class="panel-heading"><h2>Nachricht</h2><span id="type-label">Plain</span></div>
+<div class="tabs" role="group" aria-label="Nachrichtentyp"><button data-type="plain" class="active">Plain</button><button data-type="embed">Embed</button><button data-type="container">Container</button></div>
+<div id="plain-form" class="form-area"><label>Text <span class="counter" id="plain-counter">0 / 2000</span><textarea id="plain-content" maxlength="2000" rows="9" placeholder="Schreibe deine Nachricht …"></textarea></label></div>
+<div id="embed-form" class="form-area" hidden>
+<label>Begleittext <span class="optional">optional</span><textarea id="embed-content" maxlength="2000" rows="2"></textarea></label>
+<div class="two"><label>Autor<input id="embed-author" maxlength="256"></label><label>Akzentfarbe<input id="embed-color" type="color" value="#8b75f4"></label></div>
+<label>Titel<input id="embed-title" maxlength="256" placeholder="Titel"></label>
+<label>Titellink<input id="embed-url" type="url" placeholder="https://…"></label>
+<label>Beschreibung<textarea id="embed-description" maxlength="4096" rows="5"></textarea></label>
+<div class="two"><label>Bild-URL<input id="embed-image" type="url" placeholder="https://…"></label><label>Thumbnail-URL<input id="embed-thumbnail" type="url" placeholder="https://…"></label></div>
+<div class="section-head"><h3>Felder</h3><button id="add-field" class="quiet">+ Feld</button></div><div id="fields"></div>
+<label>Fußzeile<input id="embed-footer" maxlength="2048"></label>
+</div>
+<div id="container-form" class="form-area" hidden>
+<label>Akzentfarbe<input id="container-color" type="color" value="#8b75f4"></label>
+<div id="blocks"></div><div class="add-row"><button data-add="text" class="quiet">+ Text</button><button data-add="separator" class="quiet">+ Trenner</button><button data-add="image" class="quiet">+ Bild</button></div></div>
+<div class="send-bar"><div><span class="shield">●</span> Erwähnungen deaktiviert<small>Kein ungewollter @everyone-Ping</small></div><button id="send" class="primary">Nachricht senden <span>↗</span></button></div>
+<div id="send-status" role="status" class="notice"></div>
+</div>
+<aside class="panel preview-panel"><div class="panel-heading"><h2>Vorschau</h2><span>Live</span></div><div class="preview"><div class="avatar">W</div><div class="preview-body"><div class="message-meta"><strong id="preview-name">Webhook</strong> <span class="app-tag">APP</span><small>Heute</small></div><div id="preview-content"></div></div></div><div class="preview-foot"><label class="image-toggle"><input type="checkbox" id="load-images"> Externe Bilder laden</label>Vereinfachte Darstellung – Discord kann Markdown und Medien anders rendern.</div></aside>
+</div></section>
+</main><footer>Me is Weebhook · Privater Webhook-Editor</footer>
+</body></html>
